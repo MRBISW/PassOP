@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import plusIcon from "../assets/plus.svg";
 import hideIcon from "../assets/image.png";
@@ -10,7 +9,7 @@ const Manager = () => {
   const [form, setForm] = useState({
     site: "",
     username: "",
-    password: ""
+    password: "",
   });
 
   const [password, setPassword] = useState([]);
@@ -37,17 +36,13 @@ const Manager = () => {
   const handleChange = (e) => {
     setForm({
       ...form,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
   // Save and Update Password
   const savePassword = () => {
-    if (
-      !form.site.trim() ||
-      !form.username.trim() ||
-      !form.password.trim()
-    ) {
+    if (!form.site.trim() || !form.username.trim() || !form.password.trim()) {
       alert("Please fill all fields!");
       return;
     }
@@ -78,7 +73,7 @@ const Manager = () => {
 
     const newEntry = {
       ...form,
-      site: url
+      site: url,
     };
 
     if (editIndex !== null) {
@@ -91,15 +86,12 @@ const Manager = () => {
 
     setPassword(updatedPasswords);
 
-    localStorage.setItem(
-      "passwords",
-      JSON.stringify(updatedPasswords)
-    );
+    localStorage.setItem("passwords", JSON.stringify(updatedPasswords));
 
     setForm({
       site: "",
       username: "",
-      password: ""
+      password: "",
     });
 
     setEditIndex(null);
@@ -113,7 +105,7 @@ const Manager = () => {
 
     window.scrollTo({
       top: 0,
-      behavior: "smooth"
+      behavior: "smooth",
     });
   };
 
@@ -130,27 +122,22 @@ const Manager = () => {
   // Delete Individual Password
   const deletePassword = (index) => {
     const confirmDelete = window.confirm(
-      "Are you sure you want to delete this password?"
+      "Are you sure you want to delete this password?",
     );
 
     if (confirmDelete) {
-      const updatedPasswords = password.filter(
-        (item, i) => i !== index
-      );
+      const updatedPasswords = password.filter((item, i) => i !== index);
 
       setPassword(updatedPasswords);
 
-      localStorage.setItem(
-        "passwords",
-        JSON.stringify(updatedPasswords)
-      );
+      localStorage.setItem("passwords", JSON.stringify(updatedPasswords));
 
       if (editIndex === index) {
         setEditIndex(null);
         setForm({
           site: "",
           username: "",
-          password: ""
+          password: "",
         });
       } else if (editIndex !== null && editIndex > index) {
         setEditIndex(editIndex - 1);
@@ -161,7 +148,7 @@ const Manager = () => {
   // Clear All Passwords
   const clearAllPasswords = () => {
     const confirmClear = window.confirm(
-      "Are you sure you want to delete ALL saved passwords?"
+      "Are you sure you want to delete ALL saved passwords?",
     );
 
     if (confirmClear) {
@@ -171,7 +158,7 @@ const Manager = () => {
       setForm({
         site: "",
         username: "",
-        password: ""
+        password: "",
       });
 
       localStorage.removeItem("passwords");
@@ -181,38 +168,35 @@ const Manager = () => {
   return (
     <>
       {/* Background */}
-      <div className="absolute inset-0 -z-10 h-full w-full bg-green-50 bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-size-[6rem_4rem]">
-      </div>
+      <div className="absolute inset-0 -z-10 h-full w-full bg-green-50 bg-[linear-gradient(to_right,#f0f0f0_1px,transparent_1px),linear-gradient(to_bottom,#f0f0f0_1px,transparent_1px)] bg-size-[6rem_4rem]"></div>
 
-      <div className="w-full max-w-4xl mx-auto my-7 px-4">
-
+      <div className="w-full max-w-5xl mx-auto my-4 sm:my-7 px-3 sm:px-6">
         {/* Heading */}
-        <h1 className="text-4xl font-bold text-center">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center">
           <span className="text-green-500">&lt;</span>
           Pass
           <span className="text-green-500">OP/&gt;</span>
         </h1>
 
-        <p className="text-green-900 text-xl text-center">
+        <p className="text-green-900 text-base sm:text-xl text-center">
           Your own Password Manager
         </p>
 
         {/* Input Form */}
         <div className="flex flex-col p-4 text-black gap-4">
-
           {/* Website URL */}
           <input
             value={form.site}
             onChange={handleChange}
             placeholder="Enter website URL"
-            className="rounded-full border border-green-500 p-3 py-2"
+            className=" w-full min-w-0 rounded-full border border-green-500 px-4 py-3"
             type="text"
             name="site"
           />
 
-          <div className="flex flex-col sm:flex-row w-full gap-3">
+          {/* Username */}
 
-            {/* Username */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 w-full gap-3">
             <input
               value={form.username}
               onChange={handleChange}
@@ -224,12 +208,11 @@ const Manager = () => {
 
             {/* Password */}
             <div className="relative w-full">
-
               <input
                 value={form.password}
                 onChange={handleChange}
                 placeholder="Enter Password"
-                className="rounded-full border border-green-500 p-3 py-2 w-full pr-10"
+                className=" min-w-0 rounded-full border border-green-500 px-4 py-3 w-full pr-12"
                 name="password"
                 type={showPassword ? "text" : "password"}
               />
@@ -244,24 +227,17 @@ const Manager = () => {
                   className="w-5 h-5"
                 />
               </span>
-
             </div>
           </div>
 
           {/* Add / Update Button */}
           <button
             onClick={savePassword}
-            className="flex w-fit mx-auto items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white px-6 py-2 cursor-pointer transition-all rounded-full"
+            className="flex w-full sm:w-fit mx-auto items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white px-6 py-3 cursor-pointer transition-all rounded-full"
           >
-            <img
-              src={plusIcon}
-              alt="Add"
-              className="w-6 h-6"
-            />
+            <img src={plusIcon} alt="Add" className="w-6 h-6" />
 
-            {editIndex !== null
-              ? "Update Password"
-              : "Add Password"}
+            {editIndex !== null ? "Update Password" : "Add Password"}
           </button>
 
           {/* Cancel Edit */}
@@ -272,7 +248,7 @@ const Manager = () => {
                 setForm({
                   site: "",
                   username: "",
-                  password: ""
+                  password: "",
                 });
               }}
               className="text-red-600 underline cursor-pointer"
@@ -280,17 +256,12 @@ const Manager = () => {
               Cancel Editing
             </button>
           )}
-
         </div>
 
         {/* Saved Passwords */}
         <div className="password mt-4">
-
-          <div className="flex justify-between items-center mb-3">
-
-            <h2 className="font-black text-xl">
-              Your Passwords
-            </h2>
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
+            <h2 className="font-black text-xl">Your Passwords</h2>
 
             {password.length > 0 && (
               <button
@@ -300,7 +271,6 @@ const Manager = () => {
                 Clear All
               </button>
             )}
-
           </div>
 
           {/* Empty State */}
@@ -312,30 +282,20 @@ const Manager = () => {
 
           {/* Password Table */}
           {password.length > 0 && (
-            <div className="overflow-x-auto rounded-md">
-
-              <table className="table-auto w-full">
-
+            <div className="w-full overflow-x-auto rounded-xl">
+              <table className="w-full min-w-150 table-auto">
                 <thead className="bg-green-800 text-white">
-
                   <tr>
                     <th className="py-3 px-3">Website</th>
                     <th className="py-3 px-3">Username</th>
                     <th className="py-3 px-3">Password</th>
                     <th className="py-3 px-3">Action</th>
                   </tr>
-
                 </thead>
 
                 <tbody className="bg-green-100">
-
                   {password.map((item, index) => (
-
-                    <tr
-                      key={index}
-                      className="border-b border-green-300"
-                    >
-
+                    <tr key={index} className="border-b border-green-300">
                       <td className="py-3 px-3 text-center">
                         <a
                           href={item.site}
@@ -347,24 +307,18 @@ const Manager = () => {
                         </a>
                       </td>
 
-                      <td className="py-3 px-3 text-center">
-                        {item.username}
-                      </td>
+                      <td className="py-3 px-3 text-center">{item.username}</td>
 
-                      <td className="py-3 px-3 text-center">
-                        {item.password}
-                      </td>
+                      <td className="py-3 px-3 text-center break-all ">{item.password}</td>
 
                       {/* Action Icons */}
                       <td className="py-3 px-3">
-
                         <div className="flex items-center justify-center gap-4">
-
                           {/* Edit Icon */}
                           <button
                             onClick={() => editPassword(index)}
                             title="Edit Password"
-                            className="text-blue-600 hover:text-blue-800 cursor-pointer"
+                            className="text-blue-600 hover:text-blue-800 break-all underline cursor-pointer"
                           >
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
@@ -399,13 +353,7 @@ const Manager = () => {
                               strokeLinecap="round"
                               strokeLinejoin="round"
                             >
-                              <rect
-                                x="8"
-                                y="8"
-                                width="13"
-                                height="13"
-                                rx="2"
-                              />
+                              <rect x="8" y="8" width="13" height="13" rx="2" />
                               <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
                             </svg>
                           </button>
@@ -433,24 +381,15 @@ const Manager = () => {
                               <path d="M10 11v5M14 11v5" />
                             </svg>
                           </button>
-
                         </div>
-
                       </td>
-
                     </tr>
-
                   ))}
-
                 </tbody>
-
               </table>
-
             </div>
           )}
-
         </div>
-
       </div>
     </>
   );
